@@ -27,6 +27,9 @@ def connect() -> pymysql.connections.Connection:
         database=os.environ["AFP_DB_NAME"],
         connect_timeout=5,
         autocommit=True,
+        # Always TLS: a full caching_sha2_password auth then needs no 'cryptography'.
+        # The server certificate is not verified.
+        ssl={"check_hostname": False},
     )
 
 

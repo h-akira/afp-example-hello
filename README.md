@@ -12,6 +12,7 @@
 | `compose.afp.yaml` | 基盤が動かす compose のファイル。値は、デプロイのときに基盤が環境変数で渡す |
 | `compose.yaml` | ローカルで動かす compose のファイル（基盤の MySQL に揃えた MySQL のコンテナ付き） |
 | `mysql/heatwave.cnf` | 基盤の MySQL HeatWave に振る舞いを揃える設定。基盤のリポジトリの `mysql/heatwave.cnf` のコピー |
+| `mysql/init/01-grant.sql` | ローカルの MySQL を初めて起動したときに流す SQL。DB の名前に `_` があっても、アプリのユーザがその DB を使えるように権限を付け直す。コピーしたら名前を変える |
 | `build_spec.yaml` | 自動のデプロイ（`release` ブランチへの push）で、OCI DevOps が使うビルドの手順 |
 | `Dockerfile`・`requirements.txt` | イメージ |
 

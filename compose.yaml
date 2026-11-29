@@ -1,6 +1,7 @@
 # Local development: the same image with a MySQL like the platform's.
 # mysql/heatwave.cnf is a copy of the platform's; the MySQL version follows
 # the platform's mysql/VERSION (https://github.com/h-akira/AlwaysFreePlatform).
+# mysql/init/ runs once on an empty volume (grants the database to the user).
 #   docker compose up --build    then open http://localhost:8080/
 services:
   web:
@@ -26,6 +27,7 @@ services:
       MYSQL_PASSWORD: Local-dev_1
     volumes:
       - ./mysql/heatwave.cnf:/etc/mysql/conf.d/heatwave.cnf:ro
+      - ./mysql/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-pLocal-root_1"]
       interval: 5s
